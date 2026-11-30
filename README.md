@@ -11,6 +11,7 @@ From this directory, run `python -m http.server 4173 --bind 127.0.0.1 --director
 - `dist/index.html`: profile, projects, education, recognition, and contact details.
 - `dist/style.css`: dark theme, responsive layout, micro-interactions, and reduced-motion support.
 - `dist/portfolio.js`: mobile menu, active navigation, and clipboard interactions.
+- `dist/effects.js`: pointer-reactive circuit field and a pooled sparkle trail. Ambient motion runs at up to 30 fps, with up to 60 fps for cursor effects. Canvas resolution and particle counts are capped; touch devices use fewer nodes. Effects pause in hidden tabs, respect reduced-motion preferences, and include a persistent pause control. Slow rendering automatically reduces the workload.
 - `dist/resume.html`: printable résumé summary and link to the original CV.
 - `dist/benedict-samson.png`: user-supplied portrait.
 

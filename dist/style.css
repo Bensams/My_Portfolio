@@ -12,6 +12,17 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body { margin: 0; color: var(--text); background: var(--bg); font: 400 1rem/1.65 var(--sans); }
+body { isolation: isolate; }
+body > main, body > .focus-strip, body > footer { position: relative; z-index: 1; }
+.tech-field,.cursor-sparks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tech-field { z-index: 0; opacity: .8; }
+.cursor-sparks { z-index: 6; }
+.effects-toggle { padding: 0; border: 0; background: none; }
+.effects-toggle[hidden] { display: none; }
+.effects-paused .star { animation-play-state: paused; }
+.footer-links { flex-wrap: wrap; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .tech-field,.cursor-sparks { display: none; } }
+@media print { .tech-field,.cursor-sparks,.effects-toggle { display: none; } }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px; }
