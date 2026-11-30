@@ -74,6 +74,20 @@ h1 { margin-top: 22px; font-size: clamp(3.4rem,6.2vw,6rem); line-height: 1.02; l
 .label-top { top: 12px; left: 0; transform: rotate(-4deg); }.label-bottom { bottom: 10px; right: 0; transform: rotate(-3deg); }
 .portrait-orbits { position: absolute; inset: -18px; z-index: 0; opacity: .6; pointer-events: none; }
 .portrait-orbits .code-core,.portrait-orbits .node,.portrait-orbits .frame-corner { display: none; }
+.portrait-frame { isolation: isolate; animation: portrait-float 6s ease-in-out infinite; }
+.portrait-frame img { position: relative; z-index: 1; }
+.portrait-frame::after { z-index: 2; }
+.portrait-frame .portrait-caption { z-index: 3; }
+.portrait-rim { position: absolute; inset: -1px; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 0; }
+.portrait-rim::before { content: ""; position: absolute; width: 200%; height: 200%; left: -50%; top: -50%; background: conic-gradient(from 0deg,transparent 0deg 205deg,#167bd9 240deg,#9cf4ff 276deg,#06b6d4 296deg,transparent 330deg); animation: portrait-rim-spin 8s linear infinite; }
+.portrait-rim::after { content: ""; position: absolute; inset: 3px; border-radius: 18px; background: #13253b; }
+.portrait-label { animation: portrait-label-float 6s ease-in-out infinite; }
+.label-bottom { animation-delay: -3s; }
+@keyframes portrait-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+@keyframes portrait-label-float { 0%,100% { translate: 0 0; } 50% { translate: 0 6px; } }
+@keyframes portrait-rim-spin { to { transform: rotate(360deg); } }
+.effects-paused .portrait-frame,.effects-paused .portrait-label,.effects-paused .portrait-rim::before { animation-play-state: paused; }
+.effects-tab-hidden .portrait-frame,.effects-tab-hidden .portrait-label,.effects-tab-hidden .portrait-rim::before { animation-play-state: paused; }
 @media (max-width: 700px) { .portrait-frame { width: 65%; height: 90%; aspect-ratio: auto; }.label-top { left: 5%; top: 4%; }.label-bottom { right: 4%; bottom: 1%; }.portrait-scene { margin-block: 18px 25px; } }
 .orbit-grid { position: absolute; inset: 0; background: repeating-linear-gradient(0deg,#75acfa16 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,#75acfa16 0 1px,transparent 1px 28px); mask-image: radial-gradient(ellipse,black,transparent 78%); }
 .frame-corner { position: absolute; width: 20px; height: 20px; opacity: .65; border-color: #49658b; border-style: solid; border-width: 0; }
