@@ -68,3 +68,54 @@ copy.addEventListener("click", async () => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+const inquiry = document.querySelector('#inquiry-form');
+const inquiryStatus = document.querySelector('#inquiry-status');
+const manualCopy = document.querySelector('#manual-copy');
+const inquiryOutput = document.querySelector('#inquiry-output');
+
+function composeInquiry() {
+  const data = new FormData(inquiry);
+  const name = data.get('name').trim();
+  const address = data.get('email').trim();
+  const subject = data.get('subject').trim();
+  const message = data.get('message').trim();
+  const body = `Hi Benedict,\n\n${message}\n\n${name}\n${address}`;
+  return { subject, body, text: `To: ${email.textContent.trim()}\nSubject: ${subject}\n\n${body}` };
+}
+
+inquiry.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!inquiry.reportValidity()) return;
+  const draft = composeInquiry();
+  const url = `mailto:${email.textContent.trim()}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`;
+  window.location.href = url;
+  inquiryStatus.textContent = 'Email draft prepared. If your email app didn’t open, use Copy message and email me directly.';
+});
+
+document.querySelector('#copy-inquiry').addEventListener('click', async () => {
+  if (!inquiry.reportValidity()) return;
+  const draft = composeInquiry();
+  try {
+    if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(draft.text);
+    manualCopy.hidden = true;
+    inquiryStatus.textContent = 'Message copied. Paste it into your email app to send it to Benedict.';
+  } catch {
+    inquiryOutput.value = draft.text;
+    manualCopy.hidden = false;
+    inquiryOutput.focus();
+    inquiryOutput.select();
+    inquiryStatus.textContent = 'Automatic copying is unavailable. Your message is selected below; use your device’s Copy command.';
+  }
+});
+
+inquiry.addEventListener('reset', () => {
+  inquiryStatus.textContent = '';
+  manualCopy.hidden = true;
+  inquiryOutput.value = '';
+});
+inquiry.addEventListener('input', () => {
+  inquiryStatus.textContent = '';
+  manualCopy.hidden = true;
+});

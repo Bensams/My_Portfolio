@@ -87,10 +87,26 @@
   <div class="recognition"><div><p class="eyebrow"><span></span> ALONG THE WAY</p><h3>Learning, building,<br>and showing up.</h3><p>Selected recognition from research, programming, and community projects.</p></div><ul><li><span>2026</span><div><strong>Greatest Social Impact · EcoQuest</strong><p>H.E.R. DAO Rust School Demo Day</p></div></li><li><span>2026</span><div><strong>Best Poster Presentation</strong><p>2nd AWIL Research Conference</p></div></li><li><span>2024</span><div><strong>Programming Competition Champion</strong><p>IT Fest · Assumption College of Davao</p></div></li></ul></div>
 </section>
 <section class="section wrap" id="contact">
-  <div class="contact-panel">
-    <div><p class="eyebrow"><span></span> HAVE SOMETHING IN MIND?</p><h2>Let’s build something<br>that matters<span class="period">.</span></h2><p>A project, a developer role, or a good conversation. My inbox is open.</p></div>
-    <div class="contact-actions"><a class="email text-link" href="mailto:benedictsamson05@gmail.com">benedictsamson05@gmail.com</a><button type="button" class="button primary" id="copy">Copy email</button></div>
-    <p role="status" class="copy-status" id="copy-status"></p>
+  <div class="section-head"><div><p class="eyebrow"><span></span> CONTACT</p><h2>Good things start<br>with a conversation<span class="period">.</span></h2></div></div>
+  <p class="contact-intro">Have a project in mind, an internship opportunity, or an idea to explore together? Let’s talk about it.</p>
+  <div class="contact-grid">
+    <aside class="contact-details" aria-label="Contact information">
+      <span class="contact-symbol" aria-hidden="true">&lt;hello /&gt;</span>
+      <h3>Let’s build something <br>that matters.</h3>
+      <dl><div><dt>BASED IN</dt><dd>Davao City, Philippines</dd></div><div><dt>LET’S TALK ABOUT</dt><dd>Web &amp; mobile development,<br>AI, and working together.</dd></div></dl>
+      <div class="direct-contact"><span class="contact-label">EMAIL ME DIRECTLY</span><a class="email text-link" href="mailto:benedictsamson05@gmail.com">benedictsamson05@gmail.com</a><button type="button" class="copy-email text-link" id="copy">Copy email</button><p role="status" class="copy-status" id="copy-status"></p></div>
+      <div class="contact-profile-links"><a class="button secondary" href="https://github.com/Bensams"><span class="github-icon" aria-hidden="true"></span>GitHub</a><a class="button secondary" href="resume.html">View résumé</a></div>
+    </aside>
+    <form class="inquiry-form" id="inquiry-form" action="mailto:benedictsamson05@gmail.com" method="get" aria-labelledby="inquiry-title">
+      <div class="form-heading"><h3 id="inquiry-title">Tell me what you’re thinking.</h3><p>A little context is a great place to start.</p></div>
+      <div class="form-row"><div class="form-field"><label for="inquiry-name">Your name</label><input id="inquiry-name" name="name" autocomplete="name" placeholder="Your full name" required maxlength="100"></div><div class="form-field"><label for="inquiry-email">Your email</label><input id="inquiry-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="200"></div></div>
+      <div class="form-field"><label for="inquiry-subject">Subject</label><input id="inquiry-subject" name="subject" placeholder="A project, an opportunity, or a hello" required maxlength="160"></div>
+      <div class="form-field"><label for="inquiry-message">Your message</label><textarea id="inquiry-message" name="message" placeholder="Tell me about the idea, role, or project you have in mind…" required minlength="10" maxlength="3000" rows="5"></textarea></div>
+      <div class="inquiry-actions"><button class="button primary" type="submit">Open email app</button><button class="button secondary" type="button" id="copy-inquiry">Copy message</button><button class="clear-inquiry text-link" type="reset">Clear</button></div>
+      <p class="form-note" id="inquiry-help">Opens a draft in your email app. Review and send it there, or copy your message and email me directly.</p>
+      <p class="inquiry-status" id="inquiry-status" role="status"></p>
+      <div class="manual-copy" id="manual-copy" hidden><label for="inquiry-output">Your message is ready. Select and copy it below.</label><textarea id="inquiry-output" readonly rows="6"></textarea></div>
+    </form>
   </div>
 </section>
 </main>
