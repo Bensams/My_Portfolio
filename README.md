@@ -2,6 +2,12 @@
 
 A responsive, buildless portfolio in HTML, CSS, and JavaScript. No installation or build step is required.
 
+**Live portfolio:** https://bensams.github.io/My_Portfolio/
+
+## GitHub Pages deployment
+
+The workflow in `.github/workflows/pages.yml` publishes `dist/` to GitHub Pages when changes to the site are pushed to `main`. It can also be started manually from the repository's Actions tab. GitHub Pages uses **GitHub Actions** as its publishing source.
+
 ## Preview
 
 From this directory, run `python -m http.server 4173 --bind 127.0.0.1 --directory dist` and open http://127.0.0.1:4173.
